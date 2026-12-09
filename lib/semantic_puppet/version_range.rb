@@ -145,7 +145,7 @@ module SemanticPuppet
     private_class_method :allow_patch_updates
 
     def self.allow_minor_updates(major, match_data)
-      return AllRange.SINGLETON unless major
+      return AllRange::SINGLETON unless major
       minor = digit(match_data[2])
       if minor
         patch = digit(match_data[3])
@@ -196,7 +196,7 @@ module SemanticPuppet
     def self.parse_lteq_version(expr)
       match_data = parse_partial(expr)
       major = digit(match_data[1])
-      return AllRange.SINGLETON unless major
+      return AllRange::SINGLETON unless major
       minor = digit(match_data[2])
       return LtRange.new(Version.new(major + 1, 0, 0)) unless minor
       patch = digit(match_data[3])

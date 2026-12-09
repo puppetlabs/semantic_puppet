@@ -282,6 +282,21 @@ describe SemanticPuppet::VersionRange do
       end
     end
 
+    context 'expressions with a wildcard major version' do
+      test_expressions(
+        [ '<=*', '<=x', '<= x' ] => {
+          :to_str   => '*',
+          :includes => [ '0.0.0', '999.0.0' ],
+          :excludes => [],
+        },
+        [ '^*', '^x', '^ x' ] => {
+          :to_str   => '*',
+          :includes => [ '0.0.0', '999.0.0' ],
+          :excludes => [],
+        },
+      )
+    end
+
     context 'invalid expressions' do
       example 'raise an appropriate exception' do
         ex = [ ArgumentError, 'Unparsable version range: "invalid"' ]
