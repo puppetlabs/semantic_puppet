@@ -282,11 +282,43 @@ describe SemanticPuppet::VersionRange do
       end
     end
 
+    context 'expressions with a wildcard major version' do
+      test_expressions(
+        [ '<=*', '<=x', '<= x' ] => {
+          :to_str   => '*',
+          :includes => [ '0.0.0', '999.0.0' ],
+          :excludes => [],
+        },
+        [ '^*', '^x', '^ x' ] => {
+          :to_str   => '*',
+          :includes => [ '0.0.0', '999.0.0' ],
+          :excludes => [],
+        },
+      )
+    end
+
     context 'invalid expressions' do
       example 'raise an appropriate exception' do
         ex = [ ArgumentError, 'Unparsable version range: "invalid"' ]
         expect { SemanticPuppet::VersionRange.parse('invalid') }.to raise_error(*ex)
       end
+    end
+  end
+
+  describe '.new' do
+    let(:v1) { SemanticPuppet::Version.parse('1.0.0') }
+    let(:v2) { SemanticPuppet::Version.parse('2.0.0') }
+
+    it 'stringifies an inclusive range from begin to end' do
+      range = SemanticPuppet::VersionRange.new(v1, v2)
+      expect(range.to_s).to eql('1.0.0 - 2.0.0')
+      expect(SemanticPuppet::VersionRange.parse(range.to_s)).to eql(range)
+    end
+
+    it 'stringifies an exclusive range from begin to end' do
+      range = SemanticPuppet::VersionRange.new(v1, v2, true)
+      expect(range.to_s).to eql('>=1.0.0 <2.0.0')
+      expect(SemanticPuppet::VersionRange.parse(range.to_s)).to eql(range)
     end
   end
 
