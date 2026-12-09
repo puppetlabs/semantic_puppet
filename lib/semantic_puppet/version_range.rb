@@ -226,10 +226,10 @@ module SemanticPuppet
         lb = GtEqRange.new(ranges)
         if exclude_end
           ub = LtRange.new(string)
-          string = ">=#{string} <#{ranges}"
+          string = ">=#{ranges} <#{string}"
         else
           ub = LtEqRange.new(string)
-          string = "#{string} - #{ranges}"
+          string = "#{ranges} - #{string}"
         end
         ranges = [MinMaxRange.create(lb, ub)]
       end
